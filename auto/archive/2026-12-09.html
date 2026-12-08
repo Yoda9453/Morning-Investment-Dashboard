@@ -1,0 +1,1978 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning Investment Brief</title>
+<style>
+:root{
+  --bg:#f4f6f8;
+  --card:#ffffff;
+  --text:#182230;
+  --muted:#667085;
+  --line:#dfe4ea;
+  --accent:#163a5f;
+  --accent-2:#285d87;
+  --accent-soft:#eef4f8;
+  --positive:#147a4a;
+  --negative:#b42318;
+  --negative-soft:#fff1f0;
+  --negative-line:#f3b7b2;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",Arial,sans-serif;
+  line-height:1.68;
+}
+a{color:inherit}
+.site-header{
+  background:linear-gradient(135deg,#102f4f,#245f8f);
+  color:#fff;
+  padding:30px 22px 26px;
+}
+.site-header .inner{
+  max-width:1080px;
+  margin:0 auto;
+}
+.eyebrow{
+  font-size:12px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  opacity:.78;
+}
+.site-header h1{
+  margin:5px 0 3px;
+  font-size:30px;
+  line-height:1.2;
+}
+.site-header .meta{
+  font-size:14px;
+  opacity:.88;
+}
+.page{
+  max-width:1080px;
+  margin:22px auto 50px;
+  padding:0 18px;
+}
+.section,
+.sector{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  box-shadow:0 8px 24px rgba(16,47,79,.05);
+  margin-bottom:18px;
+}
+.section{
+  padding:26px 28px 30px;
+}
+.section-title{
+  margin:0 0 18px;
+  font-size:24px;
+  color:var(--accent);
+}
+.summary-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+.summary-card{
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#fff;
+  padding:16px 17px;
+  min-height:150px;
+}
+.summary-card .tag{
+  display:inline-block;
+  font-size:12px;
+  color:var(--accent);
+  background:var(--accent-soft);
+  border-radius:999px;
+  padding:4px 9px;
+  margin-bottom:9px;
+  font-weight:700;
+}
+.summary-card h3{
+  margin:0 0 8px;
+  font-size:17px;
+  line-height:1.45;
+  color:#23384d;
+}
+.summary-card p{
+  margin:0 0 10px;
+  font-size:14px;
+}
+.sector{
+  overflow:hidden;
+}
+.sector-header{
+  padding:22px 28px 18px;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,#fff,#fbfcfd);
+}
+.sector-kicker{
+  font-size:11px;
+  letter-spacing:.08em;
+  color:var(--muted);
+  font-weight:700;
+}
+.sector-title-row{
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  align-items:flex-end;
+  margin-top:3px;
+}
+.sector-title{
+  margin:0;
+  font-size:27px;
+  color:var(--accent);
+}
+.sector-status{
+  font-size:13px;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.sector-block{
+  padding:22px 28px 25px;
+}
+.sector-block + .sector-block{
+  border-top:1px solid var(--line);
+}
+.block-title{
+  margin:0 0 14px;
+  font-size:19px;
+  color:var(--accent);
+}
+.news-card{
+  max-width:880px;
+  border-top:1px solid var(--line);
+  padding:17px 0 15px;
+}
+.news-card:first-of-type{
+  border-top:0;
+  padding-top:2px;
+}
+.news-card h3{
+  margin:0 0 8px;
+  font-size:17px;
+  color:#24374a;
+}
+.news-card p{
+  margin:7px 0;
+  font-size:14px;
+}
+.investment-view{
+  background:#f7f9fb;
+  border-left:3px solid var(--accent-2);
+  border-radius:6px;
+  padding:10px 12px;
+  margin-top:9px;
+}
+.investment-view strong{
+  color:var(--accent);
+}
+.source{
+  margin-top:8px;
+  color:var(--muted);
+  font-size:12px;
+}
+.empty-note,
+.placeholder-note{
+  background:#fafafa;
+  border:1px dashed #cfd6de;
+  border-radius:9px;
+  color:var(--muted);
+  padding:14px 15px;
+  font-size:14px;
+}
+.price-module{
+  width:min(100%,760px);
+}
+.alert-box{
+  width:100%;
+  border:1px solid var(--negative-line);
+  background:var(--negative-soft);
+  border-radius:10px;
+  padding:12px 14px;
+  margin-bottom:14px;
+}
+.alert-label{
+  color:var(--negative);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.05em;
+  margin-bottom:8px;
+}
+.alert-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.alert-chip{
+  display:inline-flex;
+  gap:8px;
+  align-items:center;
+  border:1px solid #edaaa4;
+  background:#fff;
+  border-radius:999px;
+  padding:6px 10px;
+  font-size:13px;
+}
+.alert-chip strong{color:var(--negative)}
+.table-scroll{
+  width:100%;
+  overflow-x:auto;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#fff;
+}
+.sector-price-table{
+  border-collapse:separate;
+  border-spacing:0;
+  width:100%;
+  min-width:650px;
+  font-size:13.5px;
+  background:#fff;
+  table-layout:fixed;
+}
+.sector-price-table th{
+  background:#eef3f7;
+  color:#30455a;
+  text-align:left;
+  padding:8px;
+  white-space:nowrap;
+  border-bottom:1px solid var(--line);
+}
+.sector-price-table td{
+  padding:8px;
+  border-bottom:1px solid #edf0f3;
+  vertical-align:middle;
+  background:#fff;
+}
+.sector-price-table tbody tr:last-child td{border-bottom:0}
+.company-col{width:135px}
+.close-col{width:85px;text-align:right}
+.d1-col{width:88px;text-align:right}
+.ret-col{width:78px;text-align:right}
+.date-col{
+  width:auto;
+  min-width:155px;
+  white-space:nowrap;
+  color:#596475;
+}
+.company{
+  font-weight:650;
+  color:#24374a;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.ticker{
+  font-size:10.5px;
+  color:#7a8594;
+  margin-top:1px;
+  white-space:nowrap;
+}
+.num-cell{
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.pos{color:var(--positive);font-weight:650}
+.neg{color:var(--negative);font-weight:650}
+.flat{color:#475467}
+.alert-value{
+  display:inline-block;
+  color:#fff;
+  background:var(--negative);
+  border-radius:6px;
+  padding:3px 6px;
+  font-weight:750;
+}
+.sticky-company{
+  position:sticky;
+  left:0;
+  z-index:3;
+  background:#fff;
+}
+.sector-price-table thead .sticky-company{
+  z-index:5;
+  background:#eef3f7;
+}
+.sticky-company::after{
+  content:"";
+  position:absolute;
+  top:0;
+  right:0;
+  width:1px;
+  height:100%;
+  background:#dfe4ea;
+  box-shadow:3px 0 6px rgba(16,47,79,.05);
+}
+.scroll-note{
+  font-size:11px;
+  color:#7a8594;
+  margin-top:8px;
+}
+.global-subsection{
+  margin-top:22px;
+}
+.global-subsection:first-of-type{margin-top:0}
+.global-subsection > h3{
+  margin:0 0 12px;
+  font-size:18px;
+  color:var(--accent);
+}
+.notes{
+  color:#596475;
+  font-size:12.5px;
+}
+.notes ul{
+  margin:8px 0 0 18px;
+  padding:0;
+}
+.notes li{margin:5px 0}
+.footer{
+  max-width:1080px;
+  margin:0 auto 30px;
+  padding:0 18px;
+  color:#7a8594;
+  font-size:12px;
+}
+/* Optional visual cards */
+.heatmap-card{
+  background:#fff;
+  border:1px solid #e5e7eb;
+  border-radius:16px;
+  padding:18px;
+  box-shadow:0 2px 10px rgba(15,23,42,.05);
+}
+.heatmap-card h3{
+  margin:0 0 6px 0;
+  font-size:18px;
+  font-weight:700;
+  color:#111827;
+}
+.heatmap-subtitle{
+  margin:0 0 14px 0;
+  font-size:13px;
+  color:#6b7280;
+}
+.heatmap-image-wrap{width:100%;overflow-x:auto}
+.heatmap-image{display:block;width:100%;height:auto;border-radius:10px;cursor:zoom-in}
+@media (max-width:800px){
+  .summary-grid{grid-template-columns:1fr}
+  .section{
+    padding:20px 16px 24px;
+    border-radius:10px;
+  }
+  .sector{border-radius:10px}
+  .sector-header,
+  .sector-block{padding:19px 16px 21px}
+  .sector-title-row{display:block}
+  .sector-title{font-size:25px}
+  .sector-status{margin-top:5px}
+  .page{padding:0 10px}
+  .site-header h1{font-size:24px}
+  .price-module{width:100%}
+  .sector-price-table{
+    width:650px;
+    min-width:650px;
+  }
+  .company-col{width:108px}
+  .close-col{width:78px}
+  .d1-col{width:82px}
+  .ret-col{width:72px}
+  .date-col{width:165px;min-width:165px}
+  .sector-price-table th,
+  .sector-price-table td{padding:8px 6px}
+  .company{font-size:12px}
+  .ticker{font-size:9px}
+  .num-cell{font-size:12.5px}
+  .alert-value{padding:3px 4px;font-size:11.5px}
+}
+
+/* ==========================================================
+   V05 — 主要市場變化
+   Desktop: 4 columns × 2 rows
+   Mobile:  2 columns × 4 rows
+   ========================================================== */
+
+.market-snapshot-section {
+  margin-top: 8px;
+}
+
+.market-snapshot-title {
+  margin-bottom: 16px;
+}
+
+.market-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.market-card {
+  min-width: 0;
+  padding: 16px 16px 14px;
+  border: 1px solid rgba(127, 127, 127, 0.22);
+  border-radius: 14px;
+  background: rgba(127, 127, 127, 0.055);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.035);
+}
+
+.market-name {
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  opacity: 0.82;
+}
+
+.market-value {
+  font-size: 24px;
+  font-weight: 750;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.market-change {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.market-up {
+  color: var(--pos, #16803a);
+}
+
+.market-down {
+  color: var(--neg, #c23b3b);
+}
+
+.market-flat {
+  color: var(--muted, #6b7280);
+}
+
+.market-date {
+  margin-top: 8px;
+  font-size: 11px;
+  opacity: 0.58;
+}
+
+@media (max-width: 720px) {
+  .market-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .market-card {
+    padding: 14px 12px 12px;
+  }
+
+  .market-value {
+    font-size: 21px;
+  }
+
+  .market-change {
+    font-size: 14px;
+  }
+}
+
+
+/* ==========================================================
+   V05.3 — Morning Brief archive date selector
+   ========================================================== */
+
+.archive-date-bar {
+  margin: 4px 0 18px;
+}
+
+.archive-date-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.archive-date-label {
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0.72;
+}
+
+.archive-date-selector {
+  min-width: 150px;
+  padding: 8px 34px 8px 11px;
+  border: 1px solid rgba(127, 127, 127, 0.28);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .archive-date-inner {
+    align-items: stretch;
+  }
+
+  .archive-date-selector {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="inner">
+    <div class="eyebrow">Daily Investment Intelligence</div>
+    <h1>Morning Investment Brief</h1>
+    <div class="meta">2026-12-09｜新聞彙整、板塊股價與 AI 編輯摘要</div>
+  </div>
+</header>
+
+<main class="page">
+
+  
+  <!-- V05.3 Archive Date Selector -->
+  <section class="archive-date-bar" aria-label="Morning Brief archive">
+    <div class="archive-date-inner">
+      <div class="archive-date-label">
+        Report Date
+      </div>
+
+      <select
+        id="archive-date-selector"
+        class="archive-date-selector"
+        aria-label="Select Morning Brief date"
+      >
+        <option value="__LATEST__">Latest</option>
+        <option value="2026-12-09" selected>2026-12-09</option>
+        <option value="2026-12-08">2026-12-08</option>
+        <option value="2026-12-05">2026-12-05</option>
+        <option value="2026-12-04">2026-12-04</option>
+      </select>
+    </div>
+  </section>
+
+
+  
+  <!-- 主要市場變化 -->
+  <section
+    class="section market-snapshot-section"
+    id="market-snapshot"
+  >
+    <h2 class="section-title market-snapshot-title">
+      主要市場變化
+    </h2>
+
+    <div class="market-grid">
+      
+      <article
+        class="market-card"
+        data-category="股市指數"
+        title="^GSPC"
+      >
+        <div class="market-name">
+          美國 S&amp;P 500
+        </div>
+
+        <div class="market-value">
+          7,257.08
+        </div>
+
+        <div class="market-change market-up">
+          +0.48%
+        </div>
+
+        <div class="market-date">
+          2026-12-08
+        </div>
+      </article>
+
+      <article
+        class="market-card"
+        data-category="股市指數"
+        title="^NDX"
+      >
+        <div class="market-name">
+          美國納斯達克
+        </div>
+
+        <div class="market-value">
+          26,691
+        </div>
+
+        <div class="market-change market-up">
+          +0.90%
+        </div>
+
+        <div class="market-date">
+          2026-12-08
+        </div>
+      </article>
+
+      <article
+        class="market-card"
+        data-category="股市指數"
+        title="^TWII"
+      >
+        <div class="market-name">
+          台灣加權指數
+        </div>
+
+        <div class="market-value">
+          38,977
+        </div>
+
+        <div class="market-change market-up">
+          +0.23%
+        </div>
+
+        <div class="market-date">
+          2026-12-08
+        </div>
+      </article>
+
+      <article
+        class="market-card"
+        data-category="利率"
+        title="^TNX"
+      >
+        <div class="market-name">
+          美國10年期公債利率
+        </div>
+
+        <div class="market-value">
+          5.00%
+        </div>
+
+        <div class="market-change market-up">
+          +0.0 bp
+        </div>
+
+        <div class="market-date">
+          2026-12-08
+        </div>
+      </article>
+
+      <article
+        class="market-card"
+        data-category="原物料"
+        title="BZ=F"
+      >
+        <div class="market-name">
+          布蘭特原油
+        </div>
+
+        <div class="market-value">
+          90.72
+        </div>
+
+        <div class="market-change market-up">
+          +0.92%
+        </div>
+
+        <div class="market-date">
+          2026-12-08
+        </div>
+      </article>
+
+      <article
+        class="market-card"
+        data-category="原物料"
+        title="GC=F"
+      >
+        <div class="market-name">
+          黃金
+        </div>
+
+        <div class="market-value">
+          3,783.60
+        </div>
+
+        <div class="market-change market-down">
+          -0.03%
+        </div>
+
+        <div class="market-date">
+          2026-12-08
+        </div>
+      </article>
+
+      <article
+        class="market-card"
+        data-category="匯率"
+        title="TWD=X"
+      >
+        <div class="market-name">
+          台幣兌美元
+        </div>
+
+        <div class="market-value">
+          32.96
+        </div>
+
+        <div class="market-change market-down">
+          -0.02%
+        </div>
+
+        <div class="market-date">
+          2026-12-08
+        </div>
+      </article>
+
+      <article
+        class="market-card"
+        data-category="匯率"
+        title="DX-Y.NYB"
+      >
+        <div class="market-name">
+          美元指數
+        </div>
+
+        <div class="market-value">
+          104.74
+        </div>
+
+        <div class="market-change market-up">
+          +0.09%
+        </div>
+
+        <div class="market-date">
+          2026-12-08
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+
+  <!-- 1. 今日重點摘要 -->
+  <section class="section" id="summary">
+    <h2 class="section-title">今日重點摘要</h2>
+    <div class="summary-grid">
+      
+                <article class="summary-card">
+                    <div class="tag">
+                        今日重點
+                    </div>
+
+                    <h3>
+                        美國升息預期升高，台灣通膨同步擴散
+                    </h3>
+
+                    
+
+<p>市場認為聯準會本週升息1碼的機率達95%，美國偏好通膨指標已升至3.8%；台灣11月CPI年增2.53%，連續七個月高於2%，PPI更年增20.14%，能源、外食與科技產品價格壓力並存。</p>
+
+
+<p><strong>投資觀察：</strong> 若美國利率再升且台灣生產端成本持續上揚，美元融資成本、成長股折現率及企業毛利率將同時承壓；台灣油料費年增14.32%及電腦價格年增8.68%，顯示成本傳導已進入消費端。</p>
+
+
+<p><strong>來源：</strong> 經濟日報</p>
+
+
+                </article>
+                
+
+                <article class="summary-card">
+                    <div class="tag">
+                        今日重點
+                    </div>
+
+                    <h3>
+                        伊朗封鎖風險支撐油價與柴油成本
+                    </h3>
+
+                    
+
+<p>美國官員宣稱封鎖將使伊朗失去石油出口收入，但伊朗尚未接受華府要求，荷莫茲海峽周邊衝突亦在升高。EIA雖下修2027年美國柴油價格預測至每加侖4.66美元，仍較戰前高逾25%。</p>
+
+
+<p><strong>投資觀察：</strong> 封鎖能否持續及中東出口替代安排，將直接影響布蘭特原油、煉油利差與運輸成本；柴油價格若維持高檔，將延長物流與核心通膨壓力。</p>
+
+
+<p><strong>來源：</strong> WSJ、FT</p>
+
+
+                </article>
+                
+
+                <article class="summary-card">
+                    <div class="tag">
+                        今日重點
+                    </div>
+
+                    <h3>
+                        AI資本支出正重塑晶片供貨與信用風險
+                    </h3>
+
+                    
+
+<p>美國新出口規則使部分輝達B300伺服器供應商優先接受美國資料中心訂單；同時，AI基建融資開始透過晶片租賃、表外實體及保險資金擴張，單一Apollo相關交易債務規模達440億美元。</p>
+
+
+<p><strong>投資觀察：</strong> 美國境外算力取得時間與合規成本上升，有利美國資料中心取得供給，但壓縮東南亞獨立算力業者；融資端則需留意私人評等、次順位債與許可延誤是否把AI專案風險轉入保險資產及投資級信用市場。</p>
+
+
+<p><strong>來源：</strong> CNBC、FT、WSJ</p>
+
+
+                </article>
+                
+
+                <article class="summary-card">
+                    <div class="tag">
+                        今日重點
+                    </div>
+
+                    <h3>
+                        台灣壽險資本與資安監理同步收緊
+                    </h3>
+
+                    
+
+<p>金管會將限制健康險用於TIS資本計算的精算假設範圍，另規劃以國內投資、外幣保單及利匯率風險三項指標提供ALM過渡期彈性。另一方面，台灣人壽初步確認54萬5,329筆個資外洩。</p>
+
+
+<p><strong>投資觀察：</strong> 精算假設收斂可能降低部分壽險公司的可認列資本並提高補資本需求；大型個資事件則增加鑑識、系統修復、客戶通知及潛在監理成本。</p>
+
+
+<p><strong>來源：</strong> 經濟日報</p>
+
+
+                </article>
+                
+
+        <article class="summary-card">
+            <div class="tag">
+                今日重點
+            </div>
+
+            <h3>
+                法國與台灣核能政策轉向，但新增供給仍有長前置期
+            </h3>
+
+            
+
+<p>法國規劃在既有6座新反應爐之外再增建8座，首批6座估值730億歐元、預計2038年起投運；台灣政府則表示，核二、核三若完成安全檢查並重啟，將重新調整能源配比。</p>
+
+
+<p><strong>投資觀察：</strong> 法國計畫仰賴政府融資且最終投資決定仍待選後確認，台灣核電占比也以安全檢查與實際重啟為前提；短期供電結構不會立即改變，但中長期將影響電網、核能工程及替代能源資本支出。</p>
+
+
+<p><strong>來源：</strong> FT、經濟日報</p>
+        </article>
+        
+    </div>
+  </section>
+
+  <section class="sector" id="sector-biotech">
+    <header class="sector-header">
+      <div class="sector-kicker">SECTOR MONITOR</div>
+      <div class="sector-title-row">
+        <h2 class="sector-title">生技</h2>
+        <div class="sector-status">今日狀態：2 則新聞｜9 家公司</div>
+      </div>
+    </header>
+    <div class="sector-block">
+      <h3 class="block-title">重要新聞</h3>
+      <article class="news-card"><h3>漢康-KY籌備HCB101全球二b／三期試驗</h3>
+
+
+<p>漢康-KY公布，HCB101在二線胃癌及胃食道交界部癌的中劑量聯合療法初步ORR為62.5%（10/16）、DCR為100%；一線HER2陽性胃癌初步ORR為80%（8/10）。公司與美國FDA及歐洲EMA溝通後，正籌備全球第二b／三期試驗，將以整體存活期為主要療效終點，並由IQVIA支援中國與台灣以外地區的執行。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> 現有結果來自小型早期樣本，估值關鍵將轉向隨機第二b期能否重現療效，以及後續第三期的收案速度、資金需求與整體存活期結果。</p></div>
+
+
+<p><strong>來源：</strong> 信傳媒</p>
+
+</article>
+<article class="news-card"><h3>巨生醫擬為美國細胞治療子公司募資1,000萬美元</h3>
+
+
+<p>巨生醫已在美國成立細胞治療子公司，規劃首輪募資1,000萬美元，並有1至2家潛在投資人進行實地查核。資金擬用於MPB-2354重症下肢缺血療法的一期及二期A試驗，合計規劃收案約20人；公司表示，前臨床準備大致完成，但試驗仍待資金到位後推進。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> 募資能否完成是MPB-2354進入臨床的直接前置條件；透過海外子公司承接專利與引資可降低母公司負擔，但亦使技術作價、股權稀釋及臨床執行條件成為主要估值參數。</p></div>
+
+
+<p><strong>來源：</strong> 工商時報</p></article>
+    </div>
+    <div class="sector-block">
+      <h3 class="block-title">板塊股價</h3>
+      
+    <div class="price-module">
+      
+      <div class="table-scroll">
+        <table class="sector-price-table">
+          <thead>
+            <tr>
+              <th class="sticky-company company-col">公司</th>
+              <th class="close-col">收盤價</th>
+              <th class="d1-col">1D</th>
+              <th class="ret-col">5D</th>
+              <th class="ret-col">30D</th>
+              <th class="date-col">價格日期</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">中裕新藥</div>
+            <div class="ticker">4147.TWO</div>
+          </td>
+          <td class="num-cell close-col">58.00</td>
+          <td class="num-cell pos d1-col">+7.8%</td>
+          <td class="num-cell pos ret-col">+8.4%</td>
+          <td class="num-cell neg ret-col">-4.9%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">泰福生技</div>
+            <div class="ticker">6541.TW</div>
+          </td>
+          <td class="num-cell close-col">23.05</td>
+          <td class="num-cell neg d1-col">-0.4%</td>
+          <td class="num-cell neg ret-col">-3.1%</td>
+          <td class="num-cell neg ret-col">-23.4%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">浩鼎生技</div>
+            <div class="ticker">4174.TWO</div>
+          </td>
+          <td class="num-cell close-col">82.40</td>
+          <td class="num-cell neg d1-col">-4.3%</td>
+          <td class="num-cell pos ret-col">+14.4%</td>
+          <td class="num-cell pos ret-col">+57.9%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">圓祥生技</div>
+            <div class="ticker">6945.TWO</div>
+          </td>
+          <td class="num-cell close-col">103.50</td>
+          <td class="num-cell pos d1-col">+1.5%</td>
+          <td class="num-cell pos ret-col">+0.5%</td>
+          <td class="num-cell neg ret-col">-21.6%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">鼎晉生技</div>
+            <div class="ticker">7876.TWO</div>
+          </td>
+          <td class="num-cell close-col">56.60</td>
+          <td class="num-cell pos d1-col">+3.5%</td>
+          <td class="num-cell flat ret-col"></td>
+          <td class="num-cell flat ret-col"></td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">鑽石生技</div>
+            <div class="ticker">6901.TW</div>
+          </td>
+          <td class="num-cell close-col">13.15</td>
+          <td class="num-cell pos d1-col">+3.1%</td>
+          <td class="num-cell pos ret-col">+8.7%</td>
+          <td class="num-cell neg ret-col">-19.3%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">OPKO Health Inc</div>
+            <div class="ticker">OPK</div>
+          </td>
+          <td class="num-cell close-col">1.79</td>
+          <td class="num-cell pos d1-col">+1.1%</td>
+          <td class="num-cell neg ret-col">-3.8%</td>
+          <td class="num-cell pos ret-col">+9.8%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">艾迪康</div>
+            <div class="ticker">9860.HK</div>
+          </td>
+          <td class="num-cell close-col">4.05</td>
+          <td class="num-cell neg d1-col">-0.1%</td>
+          <td class="num-cell neg ret-col">-1.1%</td>
+          <td class="num-cell neg ret-col">-9.9%</td>
+          <td class="date-col">2026-12-07</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">共晶製藥</div>
+            <div class="ticker">COCP</div>
+          </td>
+          <td class="num-cell close-col">1.09</td>
+          <td class="num-cell neg d1-col">-0.9%</td>
+          <td class="num-cell neg ret-col">-5.2%</td>
+          <td class="num-cell pos ret-col">+12.4%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+          </tbody>
+        </table>
+      </div>
+      <div class="scroll-note">
+        ← 公司名稱固定；其他欄位可左右滑動 →
+      </div>
+    </div>
+
+    </div>
+  </section>
+
+  <section class="sector" id="sector-new-energy">
+    <header class="sector-header">
+      <div class="sector-kicker">SECTOR MONITOR</div>
+      <div class="sector-title-row">
+        <h2 class="sector-title">新能源</h2>
+        <div class="sector-status">今日狀態：4 則新聞｜13 家公司</div>
+      </div>
+    </header>
+    <div class="sector-block">
+      <h3 class="block-title">重要新聞</h3>
+      <article class="news-card"><h3>法國提出再增建8座核反應爐的長期計畫</h3>
+
+
+<p>法國總統馬克宏提出未來數十年增建8座核反應爐，另有6座自2022年起推進。首批6座估值730億歐元，預計2038年起投運，主要建設資金將由政府提供；歐盟執委會表示，目前僅就融資達成原則性協議。新增8座的成本尚未公布，整體最終投資決定也將待法國總統大選後作出。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> 政府補貼貸款可降低EDF前期融資壓力，但公共赤字、歐盟援助限制及過往工期延誤，仍會決定實際資本支出節奏與核能供應鏈訂單能見度。</p></div>
+
+
+<p><strong>來源：</strong> FT</p>
+
+</article>
+<article class="news-card"><h3>台灣核二、核三若重啟，政府將調整能源配比</h3>
+
+
+<p>行政院長卓榮泰表示，核二、核三重啟計畫及核三自主安全檢查正在進行；若安全檢查完成並達到可運轉狀態，政府將把核能重新納入能源配比。目前至2035年的能源預估尚未納入既有或新式核能，新式核能商轉時點估計最快落在2030至2035年。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> 核能占比調整仍取決於安全檢查、修法與實際重啟，不構成即時新增供電；若條件達成，將改變火力、綠能與電網投資需求的中長期配置。</p></div>
+
+
+<p><strong>來源：</strong> 經濟日報</p>
+
+</article>
+<article class="news-card"><h3>美國洽建第三座原生銅冶煉廠</h3>
+
+
+<p>美國政府正與Glencore及First Quantum洽談在阿拉巴馬州興建全美第三座原生銅冶煉廠，Drummond據報亦有參與。擬議設施可能取得美國商務部資助，原料可能來自停產中的Cobre Panama礦場或秘魯La Granja項目；融資、建設規模及原料來源目前均未確定。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> 美國僅有兩座營運中的原生銅冶煉廠，新增設施可降低AI資料中心用高純度銅的加工瓶頸，但原料來源及政府資助未落實前，尚不足以形成確定新增產能。</p></div>
+
+
+<p><strong>來源：</strong> FT</p>
+
+</article>
+<article class="news-card"><h3>力拓規劃29億美元擴建Kennecott銅礦</h3>
+
+
+<p>力拓計畫投入29億美元擴建猶他州Kennecott銅礦，預計將礦場壽命延長至2041年，並增加200萬噸銅產量。該礦場位於私人土地並擁有美國兩座主要銅冶煉廠之一，但原報導未說明許可是否已取得或確切施工時程。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> 200萬噸增量可提高美國本土銅供應，但實際供給時間仍取決於許可與施工進度；29億美元投資亦將增加礦業設備、工程與環境治理支出。</p></div>
+
+
+<p><strong>來源：</strong> Bloomberg</p></article>
+    </div>
+    <div class="sector-block">
+      <h3 class="block-title">板塊股價</h3>
+      
+    <div class="price-module">
+      
+      <div class="alert-box">
+        <div class="alert-label">
+          ⚠ PRICE ALERTS｜1D ≤ -5%
+        </div>
+        <div class="alert-row">
+          <div class="alert-chip"><span>Evgo</span><strong>-6.2%</strong></div>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="sector-price-table">
+          <thead>
+            <tr>
+              <th class="sticky-company company-col">公司</th>
+              <th class="close-col">收盤價</th>
+              <th class="d1-col">1D</th>
+              <th class="ret-col">5D</th>
+              <th class="ret-col">30D</th>
+              <th class="date-col">價格日期</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">睿能創意</div>
+            <div class="ticker">GGR</div>
+          </td>
+          <td class="num-cell close-col">1.91</td>
+          <td class="num-cell neg d1-col">-1.5%</td>
+          <td class="num-cell neg ret-col">-9.4%</td>
+          <td class="num-cell neg ret-col">-34.5%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">Vinfast Auto Ltd</div>
+            <div class="ticker">VFS</div>
+          </td>
+          <td class="num-cell close-col">2.97</td>
+          <td class="num-cell neg d1-col">-2.0%</td>
+          <td class="num-cell pos ret-col">+6.8%</td>
+          <td class="num-cell neg ret-col">-2.6%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">牛電科技</div>
+            <div class="ticker">NIU</div>
+          </td>
+          <td class="num-cell close-col">1.34</td>
+          <td class="num-cell neg d1-col">-3.6%</td>
+          <td class="num-cell neg ret-col">-6.9%</td>
+          <td class="num-cell neg ret-col">-28.0%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">Ola Electric</div>
+            <div class="ticker">OLAELEC.BO</div>
+          </td>
+          <td class="num-cell close-col">31.42</td>
+          <td class="num-cell neg d1-col">-2.6%</td>
+          <td class="num-cell pos ret-col">+1.5%</td>
+          <td class="num-cell pos ret-col">+1.0%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">雅迪集團</div>
+            <div class="ticker">1585.HK</div>
+          </td>
+          <td class="num-cell close-col">8.30</td>
+          <td class="num-cell neg d1-col">-3.0%</td>
+          <td class="num-cell neg ret-col">-3.1%</td>
+          <td class="num-cell pos ret-col">+1.2%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">Evgo</div>
+            <div class="ticker">EVGO</div>
+          </td>
+          <td class="num-cell close-col">1.35</td>
+          <td class="num-cell neg d1-col"><span class="alert-value">⚠ -6.2%</span></td>
+          <td class="num-cell neg ret-col">-11.8%</td>
+          <td class="num-cell pos ret-col">+27.4%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">充電點</div>
+            <div class="ticker">CHPT</div>
+          </td>
+          <td class="num-cell close-col">7.45</td>
+          <td class="num-cell neg d1-col">-0.1%</td>
+          <td class="num-cell neg ret-col">-22.1%</td>
+          <td class="num-cell neg ret-col">-9.6%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">寧德時代</div>
+            <div class="ticker">3750.HK</div>
+          </td>
+          <td class="num-cell close-col">295.80</td>
+          <td class="num-cell neg d1-col">-4.8%</td>
+          <td class="num-cell neg ret-col">-10.1%</td>
+          <td class="num-cell neg ret-col">-15.2%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">惠州億緯鋰能</div>
+            <div class="ticker">300014.SZ</div>
+          </td>
+          <td class="num-cell close-col">41.01</td>
+          <td class="num-cell pos d1-col">+0.8%</td>
+          <td class="num-cell neg ret-col">-8.3%</td>
+          <td class="num-cell neg ret-col">-12.0%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">欣旺達電子</div>
+            <div class="ticker">300207.SZ</div>
+          </td>
+          <td class="num-cell close-col">15.47</td>
+          <td class="num-cell pos d1-col">+1.8%</td>
+          <td class="num-cell neg ret-col">-2.8%</td>
+          <td class="num-cell neg ret-col">-11.1%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">國軒高科</div>
+            <div class="ticker">002074.SZ</div>
+          </td>
+          <td class="num-cell close-col">21.58</td>
+          <td class="num-cell pos d1-col">+1.9%</td>
+          <td class="num-cell neg ret-col">-2.3%</td>
+          <td class="num-cell neg ret-col">-16.3%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">三星電管</div>
+            <div class="ticker">006400.KS</div>
+          </td>
+          <td class="num-cell close-col">474,500</td>
+          <td class="num-cell pos d1-col">+7.5%</td>
+          <td class="num-cell flat ret-col">0.0%</td>
+          <td class="num-cell neg ret-col">-6.6%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">LG新能源</div>
+            <div class="ticker">373220.KS</div>
+          </td>
+          <td class="num-cell close-col">326,000</td>
+          <td class="num-cell pos d1-col">+8.0%</td>
+          <td class="num-cell pos ret-col">+1.1%</td>
+          <td class="num-cell neg ret-col">-14.8%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+          </tbody>
+        </table>
+      </div>
+      <div class="scroll-note">
+        ← 公司名稱固定；其他欄位可左右滑動 →
+      </div>
+    </div>
+
+    </div>
+  </section>
+
+  <section class="sector" id="sector-finance-insurance">
+    <header class="sector-header">
+      <div class="sector-kicker">SECTOR MONITOR</div>
+      <div class="sector-title-row">
+        <h2 class="sector-title">金融保險</h2>
+        <div class="sector-status">今日狀態：7 則新聞｜10 家公司</div>
+      </div>
+    </header>
+    <div class="sector-block">
+      <h3 class="block-title">重要新聞</h3>
+      <article class="news-card"><h3>美國降低401(k)配置私募資產的法律障礙</h3>
+
+
+<p>美國勞工部公布最終規則，若退休計畫受託人採取客觀、全面且具分析性的投資篩選程序，法院應尊重其決策，降低401(k)配置私募股權及私人貸款的法律風險。不過，規則未提供廣泛免責的安全港，費用、流動性及透明度風險仍由受託人承擔。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> 規則為私募資本產業開啟數兆美元潛在資金來源，但訴訟保障有限，預期計畫發起人初期僅小規模配置；產品費用、估值頻率及流動性條款將決定實際資金流入速度。</p></div>
+
+
+<p><strong>來源：</strong> FT</p>
+
+</article>
+<article class="news-card"><h3>金管會將收斂健康險TIS精算假設</h3>
+
+
+<p>金管會將針對健康險訂定合理精算假設範圍，作為新一代清償能力制度TIS計算自有資本的基礎。措施不改變財報上的合約服務邊際（CSM），但若業者原先假設過度樂觀，可在TIS中認列的資本可能縮減；壽險公會自律規範及精算指引預計年底前出爐。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> 健康險占比較高且精算假設偏積極的壽險公司，可能面臨較高補資本需求；新範圍也會降低各公司以假設差異擴大可認列資本的空間。</p></div>
+
+
+<p><strong>來源：</strong> 經濟日報</p>
+
+</article>
+<article class="news-card"><h3>壽險ALM獎勵方案預計明年4月底前提出</h3>
+
+
+<p>金管會規劃以國內投資、外幣保單占比及利率匯率風險三項指標，衡量壽險業改善資產負債錯配的成效。達標業者可在TIS十五年過渡期間取得還款彈性，但應還總金額不變；方案預計2027年4月底前提出，並希望適用於今年底TIS計算。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> 獎勵機制可能促使壽險資金提高國內資產及外幣保單配置，降低匯率錯配；彈性僅延後部分還款，不會消除最終資本補足責任。</p></div>
+
+
+<p><strong>來源：</strong> 經濟日報</p>
+
+</article>
+<article class="news-card"><h3>台灣人壽初步確認54萬5,329筆個資外洩</h3>
+
+
+<p>金管會表示，台灣人壽12月4日發現行動投保建議書系統漏洞，網站主機遭植入後門程式；初步確認外洩資料包括姓名、身分證字號、出生年月日、電話及地址，共54萬5,329筆。公司已停用相關系統並委託外部團隊進行數位鑑識，實際受影響保戶人數仍待確認。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> 外洩規模將直接增加系統修復、鑑識、客戶通知及身分驗證升級成本，後續監理處分與受影響保戶範圍則是聲譽及財務風險的主要變數。</p></div>
+
+
+<p><strong>來源：</strong> 經濟日報</p>
+
+</article>
+<article class="news-card"><h3>金管會將多重借貸納入2027年跨業金檢</h3>
+
+
+<p>金管會首次把「槓桿與信用風險」列入2027年度金融檢查重點，範圍涵蓋銀行、證券、票券及壽險。銀行將被檢查同一借款人多項貸款的預警及共管機制；證券商則須接受信用交易融資、授信額度及維持率管理查核。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> 多重借貸審查收緊，可能限制高槓桿客戶的新增授信與證券融資，並提高金融機構貸前查核、貸後管理及跨產品資料整合成本。</p></div>
+
+
+<p><strong>來源：</strong> 經濟日報</p>
+
+</article>
+<article class="news-card"><h3>美國監管機構暫不解除花旗同意令</h3>
+
+
+<p>據FT引述知情人士，美國監管機構已通知花旗，在整改取得更大進展前，不會解除2020年因風險管理、內控及資料系統缺失而施加的同意令。花旗目前投入約4,000名員工處理整改，監管機構要求公司先修正資料申報問題。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> 同意令延長將使花旗的合規人力與系統支出維持高檔，並延後撤除整改團隊；資料申報完成度是監管限制能否解除的首要條件。</p></div>
+
+
+<p><strong>來源：</strong> FT</p>
+
+</article>
+<article class="news-card"><h3>加拿大將加速金融業加密防護標準</h3>
+
+
+<p>加拿大金融機構監管局表示，因AI能力提升帶來新的密碼學風險，將要求金融業者更快升級加密防護，並預定2027年就一般AI防護及加密標準展開諮詢。監管機構尚未提出新期限，並表示現行控制仍足以抵禦目前威脅。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> 合規時程一旦提前，銀行將增加密碼盤點、系統遷移及後量子加密支出；在新標準公布前，主要限制仍是缺乏明確期限與技術規格。</p></div>
+
+
+<p><strong>來源：</strong> Bloomberg</p></article>
+    </div>
+    <div class="sector-block">
+      <h3 class="block-title">板塊股價</h3>
+      
+    <div class="price-module">
+      
+      <div class="table-scroll">
+        <table class="sector-price-table">
+          <thead>
+            <tr>
+              <th class="sticky-company company-col">公司</th>
+              <th class="close-col">收盤價</th>
+              <th class="d1-col">1D</th>
+              <th class="ret-col">5D</th>
+              <th class="ret-col">30D</th>
+              <th class="date-col">價格日期</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">富邦金</div>
+            <div class="ticker">2881.TW</div>
+          </td>
+          <td class="num-cell close-col">125.50</td>
+          <td class="num-cell flat d1-col">0.0%</td>
+          <td class="num-cell neg ret-col">-10.7%</td>
+          <td class="num-cell neg ret-col">-22.5%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">中信金</div>
+            <div class="ticker">2891.TW</div>
+          </td>
+          <td class="num-cell close-col">61.70</td>
+          <td class="num-cell pos d1-col">+0.3%</td>
+          <td class="num-cell neg ret-col">-8.9%</td>
+          <td class="num-cell neg ret-col">-17.7%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">國泰金</div>
+            <div class="ticker">2882.TW</div>
+          </td>
+          <td class="num-cell close-col">95.30</td>
+          <td class="num-cell pos d1-col">+1.5%</td>
+          <td class="num-cell neg ret-col">-8.4%</td>
+          <td class="num-cell neg ret-col">-16.4%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">台新新光金</div>
+            <div class="ticker">2887.TW</div>
+          </td>
+          <td class="num-cell close-col">32.00</td>
+          <td class="num-cell pos d1-col">+0.5%</td>
+          <td class="num-cell neg ret-col">-6.7%</td>
+          <td class="num-cell neg ret-col">-24.2%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">元大金</div>
+            <div class="ticker">2885.TW</div>
+          </td>
+          <td class="num-cell close-col">61.80</td>
+          <td class="num-cell pos d1-col">+0.8%</td>
+          <td class="num-cell neg ret-col">-5.1%</td>
+          <td class="num-cell neg ret-col">-15.6%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">玉山金</div>
+            <div class="ticker">2884.TW</div>
+          </td>
+          <td class="num-cell close-col">38.50</td>
+          <td class="num-cell pos d1-col">+0.4%</td>
+          <td class="num-cell neg ret-col">-1.7%</td>
+          <td class="num-cell neg ret-col">-22.1%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">兆豐金</div>
+            <div class="ticker">2886.TW</div>
+          </td>
+          <td class="num-cell close-col">45.50</td>
+          <td class="num-cell neg d1-col">-1.9%</td>
+          <td class="num-cell neg ret-col">-8.7%</td>
+          <td class="num-cell neg ret-col">-17.3%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">凱基金</div>
+            <div class="ticker">2883.TW</div>
+          </td>
+          <td class="num-cell close-col">29.25</td>
+          <td class="num-cell pos d1-col">+0.7%</td>
+          <td class="num-cell neg ret-col">-4.7%</td>
+          <td class="num-cell neg ret-col">-23.9%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">永豐金</div>
+            <div class="ticker">2890.TW</div>
+          </td>
+          <td class="num-cell close-col">37.35</td>
+          <td class="num-cell neg d1-col">-4.1%</td>
+          <td class="num-cell pos ret-col">+0.9%</td>
+          <td class="num-cell neg ret-col">-19.2%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">第一金</div>
+            <div class="ticker">2892.TW</div>
+          </td>
+          <td class="num-cell close-col">36.15</td>
+          <td class="num-cell neg d1-col">-0.7%</td>
+          <td class="num-cell neg ret-col">-4.5%</td>
+          <td class="num-cell neg ret-col">-16.2%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+          </tbody>
+        </table>
+      </div>
+      <div class="scroll-note">
+        ← 公司名稱固定；其他欄位可左右滑動 →
+      </div>
+    </div>
+
+    </div>
+  </section>
+
+  <section class="sector" id="sector-construction">
+    <header class="sector-header">
+      <div class="sector-kicker">SECTOR MONITOR</div>
+      <div class="sector-title-row">
+        <h2 class="sector-title">營建體系</h2>
+        <div class="sector-status">今日狀態：2 則新聞｜5 家公司</div>
+      </div>
+    </header>
+    <div class="sector-block">
+      <h3 class="block-title">重要新聞</h3>
+      <article class="news-card"><h3>全台房屋交易量估創近十年低點</h3>
+
+
+<p>台北市不動產仲介公會估計，2026年全台建物買賣移轉約26萬699棟，連續兩年低於30萬棟景氣榮枯線，並創近十年低點。央行雖於9月放寬第二戶房貸成數並解除建商購地限期開工限制，但交易量仍未明顯回升。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> 成交量長期低於榮枯線，將壓抑仲介、代銷與開發商推案去化速度；房貸審核與資金成本仍是2027年交易量能否築底的主要條件。</p></div>
+
+
+<p><strong>來源：</strong> 經濟日報</p>
+
+</article>
+<article class="news-card"><h3>台泥低碳混凝土將供應台積電建廠</h3>
+
+
+<p>台泥表示，預計2027年第二季起透過北、中、南共10座預拌廠，供應台積電晶圓廠辦公棟、廠務設施、先進封裝廠房基樁及物流設施。其卜特蘭石灰石水泥混凝土在相同強度規格下，較傳統產品減碳約35%。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> 切入半導體建廠供應鏈可提高低碳建材需求能見度，但收入貢獻仍取決於實際工程進度、供貨量與產品價差；跨區預拌廠調度能力將影響交付效率。</p></div>
+
+
+<p><strong>來源：</strong> 自由時報財經</p></article>
+    </div>
+    <div class="sector-block">
+      <h3 class="block-title">板塊股價</h3>
+      
+    <div class="price-module">
+      
+      <div class="table-scroll">
+        <table class="sector-price-table">
+          <thead>
+            <tr>
+              <th class="sticky-company company-col">公司</th>
+              <th class="close-col">收盤價</th>
+              <th class="d1-col">1D</th>
+              <th class="ret-col">5D</th>
+              <th class="ret-col">30D</th>
+              <th class="date-col">價格日期</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">潤泰全球</div>
+            <div class="ticker">2915.TW</div>
+          </td>
+          <td class="num-cell close-col">50.40</td>
+          <td class="num-cell pos d1-col">+1.6%</td>
+          <td class="num-cell neg ret-col">-2.1%</td>
+          <td class="num-cell neg ret-col">-12.8%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">潤泰創新</div>
+            <div class="ticker">9945.TW</div>
+          </td>
+          <td class="num-cell close-col">25.45</td>
+          <td class="num-cell pos d1-col">+1.2%</td>
+          <td class="num-cell neg ret-col">-1.7%</td>
+          <td class="num-cell neg ret-col">-13.0%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">潤弘精密</div>
+            <div class="ticker">2597.TW</div>
+          </td>
+          <td class="num-cell close-col">199.50</td>
+          <td class="num-cell pos d1-col">+2.0%</td>
+          <td class="num-cell neg ret-col">-0.2%</td>
+          <td class="num-cell pos ret-col">+12.7%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">潤德裝修</div>
+            <div class="ticker">6881.TWO</div>
+          </td>
+          <td class="num-cell close-col">214.00</td>
+          <td class="num-cell pos d1-col">+0.2%</td>
+          <td class="num-cell neg ret-col">-0.5%</td>
+          <td class="num-cell neg ret-col">-1.8%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">潤泰精密</div>
+            <div class="ticker">8463.TW</div>
+          </td>
+          <td class="num-cell close-col">20.80</td>
+          <td class="num-cell pos d1-col">+1.2%</td>
+          <td class="num-cell pos ret-col">+0.7%</td>
+          <td class="num-cell neg ret-col">-3.5%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+          </tbody>
+        </table>
+      </div>
+      <div class="scroll-note">
+        ← 公司名稱固定；其他欄位可左右滑動 →
+      </div>
+    </div>
+
+    </div>
+  </section>
+
+  <section class="sector" id="sector-high-tech">
+    <header class="sector-header">
+      <div class="sector-kicker">SECTOR MONITOR</div>
+      <div class="sector-title-row">
+        <h2 class="sector-title">高科技</h2>
+        <div class="sector-status">今日狀態：7 則新聞｜2 家公司</div>
+      </div>
+    </header>
+    <div class="sector-block">
+      <h3 class="block-title">重要新聞</h3>
+      <article class="news-card"><h3>美國出口規則促使B300伺服器訂單優先留在境內</h3>
+
+
+<p>CNBC引述四名知情人士報導，部分輝達晶片賣方正優先處理美國資料中心訂單，其中兩筆B300伺服器交易各約7,500萬美元。11月19日生效的新規則提高美國境外出貨的合規要求，部分供應商據報對海外交易採取比法規更嚴格的限制。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> 境外授權若需數月，供應商將有誘因把先進伺服器留給美國客戶，壓縮東南亞獨立雲端業者的算力供給；OEM、經銷商與neocloud亦將承擔更高的KYC及文件成本。</p></div>
+
+
+<p><strong>來源：</strong> CNBC</p>
+
+</article>
+<article class="news-card"><h3>Megaspeed相關AI伺服器轉運案新增被告</h3>
+
+
+<p>美國司法部指控中國商人邵書偉代表Megaspeed及其中國客戶，與Super Micro共同創辦人廖益賢等人共謀，無牌將搭載輝達GPU的伺服器轉運至中國，涉案伺服器價值逾25億美元。相關內容均為檢方指控，廖益賢已表示不認罪，Super Micro公司本身未被列為被告。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> 案件將提高GPU、伺服器OEM及雲端客戶的最終用途審查成本；若執法延伸至供應鏈內控，收入認列、客戶資格與跨境交付程序均可能收緊。</p></div>
+
+
+<p><strong>來源：</strong> FT、經濟日報</p>
+
+</article>
+<article class="news-card"><h3>台灣研議擴大高階晶片出口管制</h3>
+
+
+<p>經濟部表示，正依台美對等貿易協定承諾及《貿易法》授權，研議擴大高階晶片等科技貨品的出口管制，並與海關及海巡署針對異常名單加強查緝。目前向印尼、馬來西亞、新加坡、泰國及巴西出口先進晶片須申請美方許可。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> 管制擴大將增加台灣伺服器與晶片供應商的客戶查核、許可等待及物流追蹤成本；對相關五國的業務占比與申請週期，將決定營收遞延程度。</p></div>
+
+
+<p><strong>來源：</strong> 自由時報財經</p>
+
+</article>
+<article class="news-card"><h3>複雜債務結構為AI基建提供大額融資</h3>
+
+
+<p>Apollo上月籌集440億美元債務，透過關聯實體持有輝達晶片並出租予SpaceX，相關借款目前毋須列入SpaceX資產負債表。另在近350億美元的Project Big Sky中，約300億美元優先債獲Broadcom額外擔保，但約44億美元次順位債主要依賴Anthropic信用。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> 晶片租賃與專案實體可擴大AI資本支出，但會把設備殘值、租約履行及專案延誤風險轉移至債權人；私人評等與公開評等落差是保險及年金資金的主要風險參數。</p></div>
+
+
+<p><strong>來源：</strong> FT</p>
+
+</article>
+<article class="news-card"><h3>AI資料中心需求擠壓車用記憶體供應</h3>
+
+
+<p>WSJ報導，AI資料中心擴張正擠壓車用DRAM供應，Mobility Global估計明年每輛新車平均成本可能增加300美元。通用汽車已設立45億美元融資安排預付關鍵零件採購款，並與福特分別和美光簽署直接採購協議；目前尚未出現廣泛停產。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> 車用晶片需額外安全與耐久認證，替代供應商導入速度較慢；若DRAM供應持續緊張，車廠將面臨較高庫存融資、預付款及單車材料成本。</p></div>
+
+
+<p><strong>來源：</strong> WSJ</p>
+
+</article>
+<article class="news-card"><h3>Anthropic限制Claude參與破解現行密碼系統</h3>
+
+
+<p>Anthropic已擴大Claude Opus 5.5、Fable 5.2及Mythos 5.2的防護措施，禁止模型推進破解真實世界廣泛使用的密碼技術。Anthropic與OpenAI表示，模型已發現部分現行密碼學弱點，但目前不構成立即公共威脅；美國NSA與CISA則呼籲立即轉向後量子密碼學。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> 模型能力進展將加速金融、雲端及關鍵基礎設施汰換舊加密系統，帶動資安與系統遷移支出；在實際弱點尚未公開前，風險重點是資產盤點與升級時程，而非已發生的大規模破解。</p></div>
+
+
+<p><strong>來源：</strong> CNBC</p>
+
+</article>
+<article class="news-card"><h3>緯創與廣達11月營收受AI伺服器需求推升</h3>
+
+
+<p>緯創11月合併營收5,608.67億元，月增39.31%、年增99.86%，創單月新高；廣達營收3,702.44億元，年增91.9%，創歷年同期新高。兩家公司表示出口合規審查對目前營運影響有限，但廣達新世代VR200平台預計2027年第一季才開始放量。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> AI伺服器已成為兩家公司營收成長主軸，但平台轉換可能造成季度出貨落差；出口許可成本目前可控，後續風險取決於受管制地區訂單占比是否上升。</p></div>
+
+
+<p><strong>來源：</strong> 中央社財經</p></article>
+    </div>
+    <div class="sector-block">
+      <h3 class="block-title">板塊股價</h3>
+      
+    <div class="price-module">
+      
+      <div class="table-scroll">
+        <table class="sector-price-table">
+          <thead>
+            <tr>
+              <th class="sticky-company company-col">公司</th>
+              <th class="close-col">收盤價</th>
+              <th class="d1-col">1D</th>
+              <th class="ret-col">5D</th>
+              <th class="ret-col">30D</th>
+              <th class="date-col">價格日期</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">智崴資訊</div>
+            <div class="ticker">5263.TWO</div>
+          </td>
+          <td class="num-cell close-col">85.60</td>
+          <td class="num-cell pos d1-col">+9.9%</td>
+          <td class="num-cell pos ret-col">+17.6%</td>
+          <td class="num-cell neg ret-col">-3.4%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+        <tr>
+          <td class="sticky-company company-col">
+            <div class="company">亞太衛星</div>
+            <div class="ticker">1045.HK</div>
+          </td>
+          <td class="num-cell close-col">1.70</td>
+          <td class="num-cell pos d1-col">+0.3%</td>
+          <td class="num-cell pos ret-col">+0.3%</td>
+          <td class="num-cell neg ret-col">-6.3%</td>
+          <td class="date-col">2026-12-08</td>
+        </tr>
+
+          </tbody>
+        </table>
+      </div>
+      <div class="scroll-note">
+        ← 公司名稱固定；其他欄位可左右滑動 →
+      </div>
+    </div>
+
+    </div>
+  </section>
+
+  
+
+  <section class="section" id="global-macro">
+    <h2 class="section-title">全球總體</h2>
+
+    <div class="global-subsection">
+      <h3>總體與市場</h3>
+      <article class="news-card"><h3>市場預期聯準會本週升息1碼</h3>
+
+
+<p>聯準會利率決議將於美東時間12月9日下午2時公布，現行目標區間為3.75%至4.00%。CME FedWatch顯示，市場估計升息1碼的機率達95%；聯準會偏好的10月通膨指標升至3.8%，能源與關稅相關價格壓力仍高。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> 若升息落地，短端美債殖利率與美元融資成本可能維持高檔；後續點陣圖及對再升息次數的訊號，將比單次決策更直接影響信用利差與成長股折現率。</p></div>
+
+
+<p><strong>來源：</strong> 經濟日報</p>
+
+</article>
+<article class="news-card"><h3>台灣11月CPI年增2.53%，PPI升幅達20.14%</h3>
+
+
+<p>主計總處公布，台灣11月CPI年增2.53%，連續七個月高於2%，前11月累計上漲2.04%。交通及通訊類年增4.68%，油料費上漲14.32%，電腦價格上漲8.68%；生產者物價指數則年增20.14%。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> PPI升幅遠高於CPI，顯示企業仍面臨成本吸收或轉嫁壓力；能源、記憶體與外食價格持續上揚，將壓縮成本敏感產業毛利並提高終端售價調整機率。</p></div>
+
+
+<p><strong>來源：</strong> 經濟日報</p>
+
+</article>
+<article class="news-card"><h3>美國官員稱封鎖將迫使伊朗停止石油出口</h3>
+
+
+<p>川普政府官員表示，「Operation Economic Outcast」將使伊朗無法出售石油，並聲稱伊朗可能在本月底前失去全部石油收入。上述為美方說法，伊朗尚未接受華府要求；荷莫茲海峽附近衝突升高，美方亦警告伊朗可能以武力突破封鎖。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> 封鎖效果仍缺乏獨立確認，但若出口實質中斷，將提高布蘭特原油、航運保險及中東基礎設施的風險溢價；若衝突升級，供應中斷幅度將取決於荷莫茲海峽通行狀況。</p></div>
+
+
+<p><strong>來源：</strong> WSJ</p>
+
+</article>
+<article class="news-card"><h3>EIA預估2027年美國柴油仍較戰前高逾25%</h3>
+
+
+<p>EIA將2027年零售柴油價格預測下調7%至每加侖4.66美元，但仍較伊朗戰爭前高逾25%。美國煉油廠11月產能利用率達96%，達拉斯聯儲估計燃料漲價使2026年9月年度核心通膨增加0.2至0.6個百分點。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> 煉油利用率已處高檔，增產緩衝有限；柴油若維持每加侖4美元以上，運輸、農業及零售物流成本將持續向商品價格傳導。</p></div>
+
+
+<p><strong>來源：</strong> FT</p>
+
+</article>
+<article class="news-card"><h3>澳洲央行連續五次升息後維持利率不變</h3>
+
+
+<p>澳洲央行一致決議將基準利率維持在4.85%，暫停自2月以來的連續五次升息。10月CPI年增4.9%、核心通膨3.8%，仍高於目標；同時失業率升至4.9%，全國房價自4月高點下跌8.5%。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> 暫停升息不等同轉向寬鬆，4.85%的限制性利率仍將壓抑房貸負擔與房地產信用；通膨降幅與失業率走勢將決定2027年降息時點。</p></div>
+
+
+<p><strong>來源：</strong> 經濟日報</p>
+
+</article>
+<article class="news-card"><h3>日本第三季GDP下修，市場仍預期日銀升息</h3>
+
+
+<p>日本第三季實質GDP年化季比萎縮0.8%，弱於初估的萎縮0.1%，主因淨出口及庫存拖累擴大。市場仍普遍預期日銀下週升息1碼至1.5%；10月實質薪資年增0.9%，但家庭支出年減1.4%。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> 經濟萎縮與升息預期並存，將提高日圓與日債波動；若日銀優先處理通膨，家庭需求與高負債企業將承受更高利息負擔。</p></div>
+
+
+<p><strong>來源：</strong> 經濟日報</p>
+
+</article>
+<article class="news-card"><h3>AI設備進口推高美國對亞洲貿易逆差</h3>
+
+
+<p>美國10月對亞太13個主要經濟體的商品貿易逆差月增15%至1,213億美元，較去年同期近乎倍增。美國對越南、台灣及韓國的單月逆差均創新高，資料中心設備與電子零組件需求是主要推力之一。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> AI資本支出持續支撐台灣與韓國電子出口，但逆差擴大可能提高美國追加關稅、原產地審查及製造回流要求的政策風險。</p></div>
+
+
+<p><strong>來源：</strong> 中央社財經</p>
+
+</article>
+<article class="news-card"><h3>中國工程師據報協助伊朗恢復軍工產能</h3>
+
+
+<p>路透根據公司文件及知情人士說法報導，五名中國工程師曾赴伊朗一座受制裁航太企業的工廠，安裝精密鑄造設備並試運轉。消息人士稱，相關工作旨在恢復先前空襲受損的製造能力；該企業部分發動機曾用於巡弋飛彈。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> 若相關協助獲進一步確認，可能擴大美國對中國設備商、物流與金融中介的次級制裁範圍，並增加中東軍事衝突持續時間及能源風險溢價。</p></div>
+
+
+<p><strong>來源：</strong> Reuters、經濟日報</p></article>
+    </div>
+
+    <div class="global-subsection">
+      <h3>其他重要新聞</h3>
+      <div class="empty-note"><p>本日未發現具投資重要性的新增新聞。</p></div>
+    </div>
+
+    <div class="global-subsection">
+      <h3>官方公告</h3>
+      <article class="news-card"><h3>新光銀行獲准自2027年1月1日起停止股票公開發行</h3>
+
+
+<p>台新新光金代子公司新光銀行公告，因合併案向金管會申請停止股票公開發行，已獲證期局核准，並自2027年1月1日起生效。</p>
+
+
+<div class="investment-view"><p><strong>投資觀察：</strong> 核准停止公開發行是合併整合的正式監理里程碑，可降低後續股權與申報架構的不確定性，但公告未提供整合成本或財務效益數字。</p></div>
+
+
+<p><strong>來源：</strong> TWSE</p></article>
+    </div>
+  </section>
+
+  <section class="section notes" id="notes">
+    <h2 class="section-title">資料與系統註記</h2>
+    <ul>
+<li>價格資料未發現逾期或抓取錯誤；投資組合最新價格日期包含2026年12月7日及12月8日。</li>
+<li>鼎晉生技與Ola Electric的最新報價新於完整歷史日線截止日，其5日及30日報酬仍以最新完整歷史日線為基準。</li>
+<li>新聞輸入同時包含瀏覽器摘要、Discovery全文及RSS摘要；部分Bloomberg事件未提供原始發布時間。</li>
+<li>本日瀏覽器補充資料均標示為成功，未使用存取拒絕、登入或驗證頁面作為新聞證據。</li>
+</ul>
+  </section>
+
+</main>
+
+<div class="footer">
+  Morning Investment Brief｜Sector-first HTML Template
+</div>
+
+<script>
+(function () {
+  const selector = document.getElementById("archive-date-selector");
+  if (!selector) return;
+
+  selector.addEventListener("change", function () {
+    const selectedDate = this.value;
+    const inArchive = window.location.pathname.includes("/archive/");
+
+    if (selectedDate === "__LATEST__") {
+      window.location.href = inArchive ? "../index.html" : "index.html";
+      return;
+    }
+
+    if (inArchive) {
+      window.location.href = selectedDate + ".html";
+    } else {
+      window.location.href = "archive/" + selectedDate + ".html";
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
